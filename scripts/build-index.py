@@ -4,7 +4,9 @@
 The index is a pure, deterministic function of the manifest files: each entry
 carries the fields croft needs to display the extension (id/name/description),
 gate it (api_version), fetch it (manifest_url) and verify it (sha256 of the
-manifest bytes). No timestamp is written, so an unchanged set of manifests
+manifest bytes). An extension that brings a program (`[runtime]`) also has a
+payloads.json beside its manifest, written by update-payloads.py: the archive
+croft downloads for each kind of machine. No timestamp is written, so an unchanged set of manifests
 produces byte-identical output (and therefore a stable signature).
 
 Usage:  build-index.py <repo-root> [base-url]
@@ -16,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -24,23 +27,62 @@ DEFAULT_BASE_URL = "https://extensions.croft.software"
 SCHEMA_VERSION = 1
 
 
+TARGETS = {
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "aarch64-unknown-linux-musl",
+    "x86_64-unknown-linux-musl",
+}
+
+
+def payloads_of(folder: Path, meta: dict) -> dict:
+    """The archives of the program `meta` names, checked: croft installs only
+    what the signed index says, so a mistake here reaches every user."""
+    listed = folder / "payloads.json"
+    if "runtime" not in meta:
+        if listed.exists():
+            sys.exit(f"{listed}: the manifest names no program")
+        return {}
+    if not listed.exists():
+        sys.exit(f"{folder}: names a program but has no payloads.json")
+    entry = json.loads(listed.read_text(encoding="utf-8"))
+    if entry["version"] != meta["version"]:
+        sys.exit(f"{listed}: is for {entry['version']}, the manifest for {meta['version']}")
+    payloads = entry["payloads"]
+    if set(payloads) != TARGETS:
+        sys.exit(f"{listed}: has {sorted(payloads)}, not {sorted(TARGETS)}")
+    for target, p in payloads.items():
+        ok = (
+            set(p) == {"url", "size", "sha256"}
+            and p["url"].startswith("https://")
+            and isinstance(p["size"], int)
+            and p["size"] > 0
+            and re.fullmatch(r"[0-9a-f]{64}", p["sha256"])
+        )
+        if not ok:
+            sys.exit(f"{listed}: {target} needs an https url, a size and a sha256")
+    return payloads
+
+
 def build(root: Path, base_url: str) -> dict:
     extensions = []
     for manifest_path in sorted(root.glob("extensions/*/extension.toml")):
         raw = manifest_path.read_bytes()
         meta = tomllib.loads(raw.decode("utf-8"))
         ext_id = meta["id"]
-        extensions.append(
-            {
-                "id": ext_id,
-                "name": meta["name"],
-                "description": meta.get("description", ""),
-                "version": str(meta.get("version", "1.0.0")),
-                "api_version": int(meta["api_version"]),
-                "sha256": hashlib.sha256(raw).hexdigest(),
-                "manifest_url": f"{base_url}/extensions/{ext_id}/extension.toml",
-            }
-        )
+        entry = {
+            "id": ext_id,
+            "name": meta["name"],
+            "description": meta.get("description", ""),
+            "version": str(meta.get("version", "1.0.0")),
+            "api_version": int(meta["api_version"]),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "manifest_url": f"{base_url}/extensions/{ext_id}/extension.toml",
+        }
+        payloads = payloads_of(manifest_path.parent, meta)
+        if payloads:
+            entry["payloads"] = payloads
+        extensions.append(entry)
     return {"schema": SCHEMA_VERSION, "extensions": extensions}
 
 

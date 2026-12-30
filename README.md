@@ -13,15 +13,20 @@ runtime sandbox because there is nothing untrusted to sandbox.
 
 ```
 extensions/<id>/extension.toml   # one vetted manifest per extension (source of truth)
+extensions/<id>/payloads.json    # only for one with a program: its archives (written by the script below)
+scripts/update-payloads.py       # take the extension programs of a signed croft release into this repo
 scripts/build-index.py           # generate index.json from the manifests (deterministic)
 scripts/build-index.sh           # build-index.py + ed25519-sign the result
 scripts/gen-keypair.sh           # one-time: generate the signing keypair
 .woodpecker.yml                  # CI: build, sign, publish to the host
 ```
 
-A croft extension is **just an `extension.toml` manifest**. The actual server
-(MCP sidecar, LSP, DAP) is provisioned at runtime by croft via `npm`/`uvx`/`pip`,
-so this repo ships no binaries.
+A croft extension is an `extension.toml` manifest. The actual server (MCP
+sidecar, LSP, DAP) is provisioned at runtime by croft via `npm`/`uvx`/`pip`. An
+extension may also bring a program of its own (`[runtime]`, `api_version = 2`).
+croft's release workflow builds those from the croft repository and attaches them
+to the release, so this repo still ships no binaries: `payloads.json` says where
+each archive is, how large it is and its sha256, and the signed index carries it.
 
 ## How the index is served
 
@@ -62,6 +67,19 @@ they are per-IP rate-limited, which breaks users behind shared NAT/VPN.
    - **api_version:** matches a version current croft understands.
 3. Merge. CI republishes the signed index; croft picks it up within its cache
    TTL (or immediately on a manual refresh).
+
+## Adding or updating an extension with a program
+
+After a croft release that has the program:
+
+```bash
+./scripts/update-payloads.py v0.2.364    # needs cosign
+```
+
+It checks the release's signature, then writes `extensions/<id>/extension.toml`
+and `payloads.json`. Review and merge them as above. `build-index.py` refuses to
+build an index in which a program lacks one of the four targets, or in which the
+two files name different versions.
 
 ## Local dry run
 
