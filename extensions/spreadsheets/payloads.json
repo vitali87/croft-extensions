@@ -1,0 +1,25 @@
+{
+  "payloads": {
+    "aarch64-apple-darwin": {
+      "sha256": "ccdcb88607dcc2717e38589a5df6e6d0c37e53df23b5e8ae4a16b53e2f3f8cec",
+      "size": 897856,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-spreadsheets-0.1.0-aarch64-apple-darwin.tar.xz"
+    },
+    "aarch64-unknown-linux-musl": {
+      "sha256": "b11bceb9450f1686436cea749c9c52e3ce617cf8d19ddd55f832b1cbea38a3d9",
+      "size": 885704,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-spreadsheets-0.1.0-aarch64-unknown-linux-musl.tar.xz"
+    },
+    "x86_64-apple-darwin": {
+      "sha256": "ae41c0385cf88a6383c539250f7ff129eff88102da831a04a877c90971e851ce",
+      "size": 987540,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-spreadsheets-0.1.0-x86_64-apple-darwin.tar.xz"
+    },
+    "x86_64-unknown-linux-musl": {
+      "sha256": "4bc65466c9e1cb708d15a1c24f22c7ccb63a9f751298f418f6a03dace84cd80d",
+      "size": 981944,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-spreadsheets-0.1.0-x86_64-unknown-linux-musl.tar.xz"
+    }
+  },
+  "version": "0.1.0"
+}
