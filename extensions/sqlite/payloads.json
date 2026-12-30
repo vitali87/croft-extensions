@@ -1,0 +1,25 @@
+{
+  "payloads": {
+    "aarch64-apple-darwin": {
+      "sha256": "bca0b2d7a80cb87d4599a3c3e6976d1a5d53d0502ef1e628e5fb4863b747e6d9",
+      "size": 716636,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-sqlite-0.1.0-aarch64-apple-darwin.tar.xz"
+    },
+    "aarch64-unknown-linux-musl": {
+      "sha256": "b6b3230e033716627c9c860cdff63773cd09b42d511018baaf3ecb35c83db765",
+      "size": 736932,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-sqlite-0.1.0-aarch64-unknown-linux-musl.tar.xz"
+    },
+    "x86_64-apple-darwin": {
+      "sha256": "e668d6e2d68a4416a436e98270b01a47e0d321e0cc7855bd0ae65457d5e2ec10",
+      "size": 785248,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-sqlite-0.1.0-x86_64-apple-darwin.tar.xz"
+    },
+    "x86_64-unknown-linux-musl": {
+      "sha256": "ad05e8605bf407885192f4256aa8288bbf39729f624df1c1614cbeb67cb5c203",
+      "size": 838264,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-sqlite-0.1.0-x86_64-unknown-linux-musl.tar.xz"
+    }
+  },
+  "version": "0.1.0"
+}

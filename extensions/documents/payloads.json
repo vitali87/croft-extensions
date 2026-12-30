@@ -1,0 +1,25 @@
+{
+  "payloads": {
+    "aarch64-apple-darwin": {
+      "sha256": "4b73003ff96f80d94dfd537b27ed750743921faaf71150da90ed37d73611e3c8",
+      "size": 785520,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-documents-0.1.0-aarch64-apple-darwin.tar.xz"
+    },
+    "aarch64-unknown-linux-musl": {
+      "sha256": "31a071e9c2d1f62d761dd8e0944675c4f3c33d593c9ab902e848cc64a21893f8",
+      "size": 766812,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-documents-0.1.0-aarch64-unknown-linux-musl.tar.xz"
+    },
+    "x86_64-apple-darwin": {
+      "sha256": "d40b37e71cdf0a3e673fb840a341b1920ffed00c1b2c457c513790ac71a405c9",
+      "size": 866148,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-documents-0.1.0-x86_64-apple-darwin.tar.xz"
+    },
+    "x86_64-unknown-linux-musl": {
+      "sha256": "e89f01ff16507574ebe8276d7dbec699d8490c6abb382c9ea72f7ca01eaf9ba4",
+      "size": 865768,
+      "url": "https://github.com/vitali87/croft/releases/download/v0.2.351/ext-documents-0.1.0-x86_64-unknown-linux-musl.tar.xz"
+    }
+  },
+  "version": "0.1.0"
+}
